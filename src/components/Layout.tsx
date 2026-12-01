@@ -76,9 +76,9 @@ export function Layout({ children }: { children: ReactNode }) {
             <h2 className="site-footer__title">روابط سريعة</h2>
             <Link to="/fields">كل الملاعب</Link>
             <Link to="/bookings">حجوزاتي</Link>
-            <Link to="/fields?type=خماسي">ملاعب خماسية</Link>
-            <Link to="/fields?type=سباعي">ملاعب سباعية</Link>
-            <Link to="/fields?type=بادل">كورتات بادل</Link>
+            <Link to="/football">ملاعب خماسية</Link>
+            <Link to="/football">ملاعب سباعية</Link>
+            <Link to="/padel">كورتات بادل</Link>
           </div>
 
           <div className="site-footer__col">

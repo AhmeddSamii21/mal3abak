@@ -35,7 +35,7 @@ export function FootballLandingPage() {
           <p className="page-head__lead">اختار نوع الملعب المفضل لفريقك</p>
         </header>
 
-        <div className="category-grid">
+        <div className="fields-grid">
           {types.map(t => {
             const stats = getStats(t.type)
             return (

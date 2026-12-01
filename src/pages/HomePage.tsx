@@ -120,6 +120,34 @@ export function HomePage() {
         <div className="container">
           <div className="section__head">
             <div>
+              <p className="eyebrow">اختر نوع الملعب</p>
+              <h2>تصفح حسب النوع</h2>
+            </div>
+          </div>
+
+          <div className="category-grid">
+            <Link to="/football" className="category-card category-card--football">
+              <span className="category-card__icon">⚽</span>
+              <div className="category-card__info">
+                <h3>ملاعب كورة</h3>
+                <p>10 ملعب</p>
+              </div>
+            </Link>
+            <Link to="/padel" className="category-card category-card--padel">
+              <span className="category-card__icon">🎾</span>
+              <div className="category-card__info">
+                <h3>كورتات بادل</h3>
+                <p>3 كورت</p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section__head">
+            <div>
               <p className="eyebrow">الأكثر طلبًا</p>
               <h2>ملاعب مختارة لك</h2>
             </div>
@@ -162,7 +190,7 @@ export function HomePage() {
         <div className="container cta-banner">
           <div>
             <h2>فريقك مستني الماتش؟</h2>
-            <p>اعمل حجزك دلوقتي، واختار من ١١ ملعبًا وكورت بادل بأسعار تبدأ من ٢٥٠ ج.م للساعة.</p>
+            <p>اعمل حجزك دلوقتي، واختار من ١٣ ملعبًا وكورت بادل بأسعار تبدأ من ٢٥٠ ج.م للساعة.</p>
           </div>
           <Link to="/fields" className="btn btn--primary">
             ابدأ الحجز

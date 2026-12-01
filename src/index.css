@@ -1391,6 +1391,110 @@ ol {
   color: var(--muted);
 }
 
+/* ---------- Category cards ---------- */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(18, 40, 32, 0.9), rgba(9, 17, 15, 0.95));
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(55, 214, 122, 0.4);
+  box-shadow: var(--shadow);
+}
+
+.category-card--football {
+  background: linear-gradient(135deg, rgba(55, 214, 122, 0.15), rgba(0, 194, 168, 0.08));
+  border-color: rgba(55, 214, 122, 0.3);
+}
+
+.category-card--padel {
+  background: linear-gradient(135deg, rgba(176, 232, 255, 0.15), rgba(0, 194, 168, 0.08));
+  border-color: rgba(176, 232, 255, 0.3);
+}
+
+.category-card__icon {
+  font-size: 3rem;
+  opacity: 0.8;
+}
+
+.category-card__info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.category-card__info p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ---------- Sub-category cards ---------- */
+
+.subcat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(18, 34, 32, 0.65), rgba(9, 16, 14, 0.9));
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.subcat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(55, 214, 122, 0.3);
+  box-shadow: var(--shadow);
+}
+
+.subcat-card__icon {
+  font-size: 2.2rem;
+  opacity: 0.8;
+}
+
+.subcat-card__info {
+  flex: 1;
+}
+
+.subcat-card__info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.subcat-card__info p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.subcat-card__price {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(55, 214, 122, 0.35);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
