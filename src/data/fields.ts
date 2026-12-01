@@ -181,6 +181,40 @@ export const fields: Field[] = [
     openTo: 24,
     hue: 305,
   },
+  {
+    id: 'october-stadium',
+    name: 'ستاد ٦ أكتوبر الدولي',
+    area: 'الحي المتميز',
+    city: '٦ أكتوبر',
+    pitchType: 'حادي عشر',
+    pricePerHour: 950,
+    rating: 4.7,
+    reviews: 142,
+    description:
+      'ملعب حادي عشر قانوني بمساحة كاملة، نجيلة طبيعية ممتازة، كشافات إضاءة دولية، ومدرجات تسع لـ ٥٠٠ شخص. مثالي للمباريات الودية الرسمية والبطولات.',
+    amenities: ['عشب طبيعي', 'إضاءة ليلية', 'غرف تغيير', 'موقف سيارات', 'مدرجات'],
+    openFrom: 8,
+    openTo: 22,
+    hue: 120,
+    featured: false,
+  },
+  {
+    id: 'tagamoa-grand-pitch',
+    name: 'ملعب التجمع الكبير',
+    area: 'التجمع الخامس',
+    city: 'القاهرة الجديدة',
+    pitchType: 'حادي عشر',
+    pricePerHour: 1100,
+    rating: 4.8,
+    reviews: 95,
+    description:
+      'أحدث ملعب حادي عشر في التجمع الخامس، عشب صناعي من أعلى فئة، نظام صوتي للمباريات، وبوفيه متكامل. يوفر أطقم ملابس للفرق عند الطلب.',
+    amenities: ['عشب صناعي', 'إضاءة ليلية', 'غرف تغيير', 'كافتيريا', 'نظام صوتي'],
+    openFrom: 10,
+    openTo: 24,
+    hue: 155,
+    featured: false,
+  },
 ]
 
 export const cities = [...new Set(fields.map((field) => field.city))]

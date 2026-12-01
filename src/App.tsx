@@ -6,6 +6,9 @@ import { HomePage } from './pages/HomePage'
 import { FieldsPage } from './pages/FieldsPage'
 import { FieldDetailsPage } from './pages/FieldDetailsPage'
 import { BookingsPage } from './pages/BookingsPage'
+import { FootballLandingPage } from './pages/FootballLandingPage'
+import { FootballListingPage } from './pages/FootballListingPage'
+import { PadelListingPage } from './pages/PadelListingPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 function ScrollToTop() {
@@ -26,6 +29,9 @@ export default function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/football" element={<FootballLandingPage />} />
+            <Route path="/football/:type" element={<FootballListingPage />} />
+            <Route path="/padel" element={<PadelListingPage />} />
             <Route path="/fields" element={<FieldsPage />} />
             <Route path="/fields/:fieldId" element={<FieldDetailsPage />} />
             <Route path="/bookings" element={<BookingsPage />} />
