@@ -67,8 +67,17 @@ export function pluralRiyals(count: number): string {
   return count === 1 ? 'تقييم واحد' : `${count} تقييم`
 }
 
-export function bookingTotal(pricePerHour: number, hours: number): number {
+export function getDiscount(pricePerHour: number, hours: number): { original: number; amount: number; total: number } {
   const gross = pricePerHour * hours
-  const discount = hours >= 3 ? 0.15 : hours === 2 ? 0.1 : 0
-  return Math.round(gross * (1 - discount))
+  const rate = hours >= 3 ? 0.15 : hours === 2 ? 0.1 : 0
+  const discountAmount = Math.round(gross * rate)
+  return {
+    original: gross,
+    amount: discountAmount,
+    total: gross - discountAmount
+  }
+}
+
+export function bookingTotal(pricePerHour: number, hours: number): number {
+  return getDiscount(pricePerHour, hours).total
 }

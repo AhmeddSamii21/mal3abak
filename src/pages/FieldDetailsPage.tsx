@@ -6,7 +6,7 @@ import { PitchMedia } from '../components/PitchMedia'
 import { useBookings } from '../context/BookingsContext'
 import {
   addDays,
-  bookingTotal,
+  getDiscount,
   formatDateAr,
   formatEGP,
   formatTime,
@@ -15,6 +15,7 @@ import {
   todayISO,
 } from '../lib/format'
 import type { Booking, Field } from '../types'
+import { FieldCard } from '../components/FieldCard'
 
 const MAX_DAYS_AHEAD = 30
 const MIN_HOURS = 1
@@ -76,9 +77,9 @@ export function FieldDetailsPage() {
     )
   }
 
-  const total = bookingTotal(field.pricePerHour, hours)
+  const discount = getDiscount(field.pricePerHour, hours)
   const maxHours = Math.max(MIN_HOURS, Math.min(MAX_HOURS, field.openTo - field.openFrom))
-  const similar = fields.filter((item) => item.id !== field.id && item.city === field.city).slice(0, 2)
+  const similar = fields.filter((item) => item.id !== field.id && item.pitchType === field.pitchType).slice(0, 3)
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -104,7 +105,7 @@ export function FieldDetailsPage() {
       date,
       start,
       hours,
-      total,
+      total: discount.total,
       playerName: playerName.trim(),
       phone: phone.replace(/[\s-]/g, ''),
     })
@@ -370,17 +371,21 @@ export function FieldDetailsPage() {
               </div>
 
               <div className="booking-card__summary">
-                <div>
-                  <span>المدة</span>
-                  <strong>{pluralHours(hours)}</strong>
-                </div>
-                <div>
-                  <span>الموعد</span>
-                  <strong>{start === null ? 'لسه ما اختارتش' : formatTimeRange(start, hours)}</strong>
-                </div>
+                {discount.amount > 0 && (
+                  <>
+                    <div className="booking-card__summary-row">
+                      <span>السعر الأصلي</span>
+                      <span>{formatEGP(discount.original)}</span>
+                    </div>
+                    <div className="booking-card__summary-row is-discount">
+                      <span>الخصم</span>
+                      <span>-{formatEGP(discount.amount)}</span>
+                    </div>
+                  </>
+                )}
                 <div className="booking-card__total">
                   <span>الإجمالي</span>
-                  <strong>{formatEGP(total)}</strong>
+                  <strong>{formatEGP(discount.total)}</strong>
                 </div>
               </div>
 
@@ -395,24 +400,11 @@ export function FieldDetailsPage() {
         {similar.length > 0 && (
           <section className="section section--tight">
             <div className="section__head">
-              <div>
-                <p className="eyebrow">قريب منك</p>
-                <h2>ملاعب تانية في {field.city}</h2>
-              </div>
+              <h2>ملاعب مشابهة</h2>
             </div>
-            <div className="fields-grid fields-grid--two">
+            <div className="fields-grid fields-grid--three">
               {similar.map((item) => (
-                <article key={item.id} className="mini-card">
-                  <div>
-                    <h3>{item.name}</h3>
-                    <p className="muted">
-                      {item.area} · {item.pitchType} · {formatEGP(item.pricePerHour)} / ساعة
-                    </p>
-                  </div>
-                  <Link to={`/fields/${item.id}`} className="btn btn--ghost btn--sm">
-                    شوف
-                  </Link>
-                </article>
+                <FieldCard key={item.id} field={item} />
               ))}
             </div>
           </section>
