@@ -24,14 +24,18 @@ export function AmenityLighting({ className }: AmenityIconProps) {
 export function AmenityArtificialTurf({ className }: AmenityIconProps) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M4 8L12 12L20 8L28 12L28 24L20 28L12 24L4 28Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M4 8L12 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M20 8L28 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M12 12L12 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M20 12L20 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M12 16L20 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M12 20L20 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M12 24L20 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Ground line */}
+      <line x1="6" y1="24" x2="26" y2="24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      
+      {/* Grass blades */}
+      <path d="M10 24L8 18L10 14L12 18L14 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 24L14 18L16 14L18 18L20 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M22 24L20 18L22 14L24 18L26 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      
+      {/* Additional grass details */}
+      <path d="M9 20L11 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M15 20L17 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M21 20L23 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   )
 }
@@ -75,17 +79,19 @@ export function AmenityShowers({ className }: AmenityIconProps) {
 export function AmenityCafeteria({ className }: AmenityIconProps) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M10 8H22V12H10V8Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M10 12H22V16H10V12Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M10 16H22V20H10V16Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M10 20H22V24H10V20Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M10 24H14V28H10V24Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M22 24H26V28H22V24Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M18 8V4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M14 8V4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M18 4V2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M14 4V2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M16 2L16 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Cup/mug body */}
+      <path d="M8 12L10 22L22 22L24 12Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      
+      {/* Cup handle */}
+      <path d="M24 14C26 14 28 16 28 18C28 20 26 22 24 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      
+      {/* Cup base */}
+      <ellipse cx="16" cy="22" rx="8" ry="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      
+      {/* Steam lines */}
+      <path d="M12 8C12 6 14 4 14 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M16 8C16 6 18 4 18 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M20 8C20 6 22 4 22 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   )
 }
@@ -93,15 +99,23 @@ export function AmenityCafeteria({ className }: AmenityIconProps) {
 export function AmenityParking({ className }: AmenityIconProps) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="6" y="8" width="20" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M10 14H16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M10 18H14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M10 22H16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M16 14V24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M16 20H20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M22 20H26" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="24" cy="14" r="2" fill="currentColor" />
-      <circle cx="24" cy="18" r="2" fill="currentColor" />
+      {/* Car body */}
+      <path d="M6 14L8 20L24 20L26 14Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      
+      {/* Car roof */}
+      <path d="M8 14L10 10L22 10L24 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      
+      {/* Front wheel */}
+      <circle cx="10" cy="20" r="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      
+      {/* Rear wheel */}
+      <circle cx="22" cy="20" r="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      
+      {/* Windows */}
+      <path d="M11 12L13 14M19 12L21 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      
+      {/* Door line */}
+      <line x1="16" y1="10" x2="16" y2="14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   )
 }
@@ -134,17 +148,21 @@ export function AmenityBalls({ className }: AmenityIconProps) {
 export function AmenityRackets({ className }: AmenityIconProps) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M14 12L26 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M14 12L12 24L8 26L4 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M8 26L6 30" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M12 24L10 28" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="26" cy="4" r="6" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M24 4L26 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M28 4L30 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M24 6L26 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M28 6L30 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M26 2V6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M26 8V10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Racket head (oval/round) */}
+      <ellipse cx="16" cy="14" rx="10" ry="12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      
+      {/* Racket strings - vertical */}
+      <path d="M10 14L10 18M12 12L12 20M14 10L14 22M16 8L16 24M18 10L18 22M20 12L20 20M22 14L22 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      
+      {/* Racket strings - horizontal */}
+      <path d="M8 14L24 14M8 16L24 16M8 18L24 18M8 20L24 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      
+      {/* Racket handle */}
+      <rect x="14" y="24" width="4" height="6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      
+      {/* Handle grip lines */}
+      <line x1="14" y1="26" x2="18" y2="26" stroke="currentColor" strokeWidth="1" />
+      <line x1="14" y1="28" x2="18" y2="28" stroke="currentColor" strokeWidth="1" />
     </svg>
   )
 }
