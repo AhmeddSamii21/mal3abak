@@ -118,7 +118,7 @@ export function getAmenityIcon(amenity: string): React.JSX.Element {
     'موقف سيارات': React.createElement(AmenityParking),
     'واي فاي': React.createElement(AmenityWifi),
     'كرات': React.createElement(AmenityBalls),
-    'كرات بادل': React.createElement(AmenityRackets),
+    'كرات بادل': React.createElement(AmenityBalls),
     'تأجير مضارب': React.createElement(AmenityRackets),
     'حوائط زجاجية': React.createElement(AmenityGlassWalls),
     'مدرجات': React.createElement(AmenityStands),
