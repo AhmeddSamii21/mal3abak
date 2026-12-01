@@ -1579,6 +1579,31 @@ ol {
   .slot-grid {
     grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
   }
+
+  @media (max-width: 390px) {
+    .slot-grid {
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    }
+    
+    .chip-row {
+      gap: 0.2rem;
+    }
+    
+    .chip {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+    }
+    
+    .amenities li {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+    }
+    
+    .amenities svg {
+      width: 0.8rem;
+      height: 0.8rem;
+    }
+  }
 }
 
 /* ---------- Animations, Bubbles & Premium Selects ---------- */

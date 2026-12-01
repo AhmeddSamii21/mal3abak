@@ -7,6 +7,7 @@ import { useBookings } from '../context/BookingsContext'
 import {
   addDays,
   getDiscount,
+  getAmenityIcon,
   formatDateAr,
   formatEGP,
   formatTime,
@@ -233,6 +234,10 @@ export function FieldDetailsPage() {
             <section className="card">
               <h2>عن الملعب</h2>
               <p className="muted">{field.description}</p>
+            </section>
+
+            <section className="card">
+              <h2>الأسعار والمواعيد</h2>
               <dl className="facts">
                 <div>
                   <dt>ساعات العمل</dt>
@@ -256,9 +261,7 @@ export function FieldDetailsPage() {
               <ul className="amenities">
                 {field.amenities.map((amenity) => (
                   <li key={amenity}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 13l4 4L19 7" />
-                    </svg>
+                    {getAmenityIcon(amenity)}
                     {amenity}
                   </li>
                 ))}
