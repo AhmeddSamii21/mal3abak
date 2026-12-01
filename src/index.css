@@ -1578,6 +1578,150 @@ ol {
   }
 }
 
+/* ---------- Animations, Bubbles & Premium Selects ---------- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatBubble {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.04);
+  }
+}
+
+@keyframes floatBall {
+  0%, 100% {
+    transform: translateY(0) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-4deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.12s; }
+.stagger-3 { animation-delay: 0.19s; }
+.stagger-4 { animation-delay: 0.26s; }
+
+.site-main {
+  animation: fadeInUp 0.35s ease-out;
+}
+
+.fields-grid > *,
+.category-grid > *,
+.steps > * {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.fields-grid > *:nth-child(1), .category-grid > *:nth-child(1), .steps > *:nth-child(1) { animation-delay: 0.05s; }
+.fields-grid > *:nth-child(2), .category-grid > *:nth-child(2), .steps > *:nth-child(2) { animation-delay: 0.1s; }
+.fields-grid > *:nth-child(3), .category-grid > *:nth-child(3), .steps > *:nth-child(3) { animation-delay: 0.15s; }
+.fields-grid > *:nth-child(4), .steps > *:nth-child(4) { animation-delay: 0.2s; }
+.fields-grid > *:nth-child(n+5) { animation-delay: 0.25s; }
+
+.search-card select,
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2337d67a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: left 0.9rem center;
+  background-size: 1rem;
+  padding-inline-end: 2.5rem;
+  padding-inline-start: 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background-color: rgba(6, 14, 11, 0.9);
+  color: var(--text);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-card select:hover,
+.field select:hover {
+  border-color: rgba(55, 214, 122, 0.5);
+  background-color: rgba(10, 20, 16, 0.95);
+}
+
+.search-card select:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(55, 214, 122, 0.15);
+  background-color: rgba(10, 20, 16, 0.98);
+}
+
+.hero--redesigned {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(55, 214, 122, 0.22), rgba(0, 194, 168, 0.06));
+  border: 1px solid rgba(55, 214, 122, 0.2);
+  filter: blur(1px);
+  animation: floatBubble 7s ease-in-out infinite;
+}
+
+.hero__bubble:nth-child(1) {
+  width: 160px;
+  height: 160px;
+  top: 12%;
+  left: 8%;
+  animation-duration: 8s;
+}
+
+.hero__bubble:nth-child(2) {
+  width: 100px;
+  height: 100px;
+  bottom: 12%;
+  right: 12%;
+  animation-duration: 6s;
+  animation-delay: 1.5s;
+}
+
+.hero__bubble:nth-child(3) {
+  width: 70px;
+  height: 70px;
+  top: 45%;
+  right: 30%;
+  animation-duration: 9s;
+  animation-delay: 2.5s;
+}
+
+.hero__motif {
+  position: absolute;
+  font-size: 2.2rem;
+  opacity: 0.15;
+  animation: floatBall 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

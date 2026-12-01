@@ -37,8 +37,89 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      {/* 1. Category Cards at the VERY TOP */}
+      <section className="section section--tight animate-fade-in stagger-1">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <p className="eyebrow">اختر نوع الملعب</p>
+              <h2>تصفح حسب النوع</h2>
+            </div>
+          </div>
+
+          <div className="category-grid">
+            <Link to="/football" className="category-card category-card--football">
+              <span className="category-card__icon">⚽</span>
+              <div className="category-card__info">
+                <h3>ملاعب كورة</h3>
+                <p>10 ملعب (خماسي، سباعي، ثلاثي، حادي عشر)</p>
+              </div>
+            </Link>
+            <Link to="/padel" className="category-card category-card--padel">
+              <span className="category-card__icon">🎾</span>
+              <div className="category-card__info">
+                <h3>كورتات بادل</h3>
+                <p>3 كورتات بمواصفات عالمية</p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Featured Fields */}
+      <section className="section animate-fade-in stagger-2">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <p className="eyebrow">الأكثر طلبًا</p>
+              <h2>ملاعب مختارة لك</h2>
+            </div>
+            <Link to="/fields" className="link-arrow">
+              شوف كل الملاعب
+              <span aria-hidden="true">←</span>
+            </Link>
+          </div>
+
+          <div className="fields-grid">
+            {featured.map((field) => (
+              <FieldCard key={field.id} field={field} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Booking Steps */}
+      <section className="section section--muted animate-fade-in stagger-3">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <p className="eyebrow">خطوات بسيطة</p>
+              <h2>إزاي تحجز في ٣ خطوات</h2>
+            </div>
+          </div>
+
+          <ol className="steps">
+            {steps.map((step, index) => (
+              <li key={step.title} className="step">
+                <span className="step__number">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. Redesigned Hero / Search Section in Penultimate Position */}
+      <section className="hero hero--redesigned animate-fade-in stagger-4">
         <div className="hero__glow" aria-hidden="true" />
+        <div className="hero__bubbles" aria-hidden="true">
+          <div className="hero__bubble" />
+          <div className="hero__bubble" />
+          <div className="hero__bubble" />
+          <span className="hero__motif" style={{ top: '15%', left: '12%' }}>⚽</span>
+          <span className="hero__motif" style={{ bottom: '20%', right: '15%' }}>🎾</span>
+        </div>
         <div className="container hero__inner">
           <div className="hero__copy">
             <p className="eyebrow">ملاعب جاهزة · حجز أونلاين · بدون تعقيد</p>
@@ -47,7 +128,7 @@ export function HomePage() {
               <span> في ثوانٍ</span>
             </h1>
             <p className="hero__lead">
-              ملاعب كرة قدم خماسية وسباعية وكورتات بادل في القاهرة والجيزة والإسكندرية والمنصورة.
+              ملاعب كرة قدم خماسية وسباعية وثلاثية وحادي عشر وكورتات بادل في القاهرة والجيزة والإسكندرية والمنصورة.
               اختار الوقت المناسب لفريقك، وسيب الباقي علينا.
             </p>
 
@@ -116,76 +197,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section__head">
-            <div>
-              <p className="eyebrow">اختر نوع الملعب</p>
-              <h2>تصفح حسب النوع</h2>
-            </div>
-          </div>
-
-          <div className="category-grid">
-            <Link to="/football" className="category-card category-card--football">
-              <span className="category-card__icon">⚽</span>
-              <div className="category-card__info">
-                <h3>ملاعب كورة</h3>
-                <p>10 ملعب</p>
-              </div>
-            </Link>
-            <Link to="/padel" className="category-card category-card--padel">
-              <span className="category-card__icon">🎾</span>
-              <div className="category-card__info">
-                <h3>كورتات بادل</h3>
-                <p>3 كورت</p>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section__head">
-            <div>
-              <p className="eyebrow">الأكثر طلبًا</p>
-              <h2>ملاعب مختارة لك</h2>
-            </div>
-            <Link to="/fields" className="link-arrow">
-              شوف كل الملاعب
-              <span aria-hidden="true">←</span>
-            </Link>
-          </div>
-
-          <div className="fields-grid">
-            {featured.map((field) => (
-              <FieldCard key={field.id} field={field} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--muted">
-        <div className="container">
-          <div className="section__head">
-            <div>
-              <p className="eyebrow">خطوات بسيطة</p>
-              <h2>إزاي تحجز في ٣ خطوات</h2>
-            </div>
-          </div>
-
-          <ol className="steps">
-            {steps.map((step, index) => (
-              <li key={step.title} className="step">
-                <span className="step__number">{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
+      {/* 5. Final CTA Banner */}
       <section className="section">
         <div className="container cta-banner">
           <div>
