@@ -1,0 +1,74 @@
+const arabicDate = new Intl.DateTimeFormat('ar-EG', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
+
+const arabicShortDate = new Intl.DateTimeFormat('ar-EG', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+})
+
+export function formatEGP(amount: number): string {
+  return `${amount.toLocaleString('en-US')} ج.م`
+}
+
+/** Turns 18 into "6:00 م" */
+export function formatTime(hour: number): string {
+  const normalized = ((hour % 24) + 24) % 24
+  const suffix = normalized < 12 ? 'ص' : 'م'
+  const display = normalized % 12 === 0 ? 12 : normalized % 12
+  return `${display}:00 ${suffix}`
+}
+
+export function formatTimeRange(start: number, hours: number): string {
+  return `${formatTime(start)} — ${formatTime(start + hours)}`
+}
+
+export function toISODate(date: Date): string {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+export function fromISODate(value: string): Date {
+  const [year, month, day] = value.split('-').map(Number)
+  return new Date(year, month - 1, day)
+}
+
+export function todayISO(): string {
+  return toISODate(new Date())
+}
+
+export function addDays(value: string, days: number): string {
+  const date = fromISODate(value)
+  date.setDate(date.getDate() + days)
+  return toISODate(date)
+}
+
+export function formatDateAr(value: string): string {
+  return arabicDate.format(fromISODate(value))
+}
+
+export function formatShortDateAr(value: string): string {
+  return arabicShortDate.format(fromISODate(value))
+}
+
+export function pluralHours(hours: number): string {
+  if (hours === 1) return 'ساعة واحدة'
+  if (hours === 2) return 'ساعتان'
+  return `${hours} ساعات`
+}
+
+export function pluralRiyals(count: number): string {
+  return count === 1 ? 'تقييم واحد' : `${count} تقييم`
+}
+
+export function bookingTotal(pricePerHour: number, hours: number): number {
+  const gross = pricePerHour * hours
+  const discount = hours >= 3 ? 0.15 : hours === 2 ? 0.1 : 0
+  return Math.round(gross * (1 - discount))
+}

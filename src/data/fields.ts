@@ -1,0 +1,143 @@
+import type { Field } from '../types'
+
+export const fields: Field[] = [
+  {
+    id: 'nasr-city-arena',
+    name: 'أرينا مدينة نصر',
+    area: 'مدينة نصر',
+    city: 'القاهرة',
+    pitchType: 'خماسي',
+    pricePerHour: 450,
+    rating: 4.8,
+    reviews: 312,
+    description:
+      'ملعب خماسي بعشب صناعي جديد من الجيل الخامس، إضاءة ليد قوية تسمح باللعب حتى منتصف الليل، وكافتيريا تقدم مشروبات ومشويات بين المباريات.',
+    amenities: ['عشب صناعي', 'إضاءة ليلية', 'غرف تغيير', 'كافتيريا', 'موقف سيارات'],
+    openFrom: 10,
+    openTo: 24,
+    hue: 145,
+    featured: true,
+  },
+  {
+    id: 'maadi-pitch',
+    name: 'ملعب المعادي الرياضي',
+    area: 'المعادي',
+    city: 'القاهرة',
+    pitchType: 'سباعي',
+    pricePerHour: 700,
+    rating: 4.6,
+    reviews: 198,
+    description:
+      'الملعب الأنسب للمباريات الكبيرة: سباعي بمقاسات رسمية، شبك حراسة جديد، وحكم متاح عند الطلب. يوجد ممر مشي حول الملعب لعمليات الإحماء.',
+    amenities: ['عشب صناعي', 'إضاءة ليلية', 'دشات مياه', 'حكم', 'موقف سيارات'],
+    openFrom: 9,
+    openTo: 23,
+    hue: 160,
+    featured: true,
+  },
+  {
+    id: 'tagamoa-rooftop',
+    name: 'رووف التجمع الخامس',
+    area: 'التجمع الخامس',
+    city: 'القاهرة الجديدة',
+    pitchType: 'خماسي',
+    pricePerHour: 520,
+    rating: 4.9,
+    reviews: 421,
+    description:
+      'ملعب على السطح بإطلالة مفتوحة، أرضية مطاطية مريحة للركبة، وشاشة لعرض النتيجة. المكان المفضل لمباريات ما بعد العمل.',
+    amenities: ['أرضية مطاطية', 'إضاءة ليلية', 'كرات', 'كافتيريا', 'واي فاي'],
+    openFrom: 12,
+    openTo: 24,
+    hue: 132,
+    featured: true,
+  },
+  {
+    id: 'sheikh-zayed-club',
+    name: 'كلوب الشيخ زايد',
+    area: 'الشيخ زايد',
+    city: 'الجيزة',
+    pitchType: 'سباعي',
+    pricePerHour: 780,
+    rating: 4.7,
+    reviews: 264,
+    description:
+      'ملعب سباعي داخل كمبوند هادئ مع غرف تغيير مكيفة، منطقة انتظار مظللة، وأسعار خاصة للحجز الشهري للفرق.',
+    amenities: ['عشب صناعي', 'غرف تغيير', 'دشات مياه', 'منطقة انتظار', 'أسعار شهرية'],
+    openFrom: 9,
+    openTo: 23,
+    hue: 170,
+    featured: true,
+  },
+  {
+    id: 'smouha-park',
+    name: 'حديقة سموحة للكرة',
+    area: 'سموحة',
+    city: 'الإسكندرية',
+    pitchType: 'خماسي',
+    pricePerHour: 380,
+    rating: 4.5,
+    reviews: 156,
+    description:
+      'ملعب خماسي في قلب سموحة، قريب من الكورنيش، مع مدرجات صغيرة للمشجعين وأسعار مناسبة للمجموعات والشركات.',
+    amenities: ['عشب صناعي', 'مدرجات', 'إضاءة ليلية', 'دشات مياه'],
+    openFrom: 10,
+    openTo: 23,
+    hue: 190,
+  },
+  {
+    id: 'october-mini',
+    name: 'ميني بيتش ٦ أكتوبر',
+    area: 'الحي الأول',
+    city: '٦ أكتوبر',
+    pitchType: 'ثلاثي',
+    pricePerHour: 250,
+    rating: 4.3,
+    reviews: 88,
+    description:
+      'ملعب صغير مثالي للتحديات السريعة بعد الجامعة أو لتدريبات الناشئين، أرضية سريعة ومرمى بحجم مناسب للتمرير القصير.',
+    amenities: ['أرضية سريعة', 'كرات', 'إضاءة ليلية'],
+    openFrom: 11,
+    openTo: 23,
+    hue: 210,
+  },
+  {
+    id: 'mansoura-star',
+    name: 'ستار المنصورة',
+    area: 'طلخا',
+    city: 'المنصورة',
+    pitchType: 'سباعي',
+    pricePerHour: 550,
+    rating: 4.4,
+    reviews: 121,
+    description:
+      'ملعب سباعي واسع بمرمى احتياطي للتدريب، يقدم باقات للمدارس والأكاديميات خلال فترات الصباح بأسعار مخفضة.',
+    amenities: ['عشب صناعي', 'مرمى تدريب', 'غرف تغيير', 'باقات للمدارس'],
+    openFrom: 9,
+    openTo: 22,
+    hue: 30,
+  },
+  {
+    id: 'heliopolis-garden',
+    name: 'جاردن مصر الجديدة',
+    area: 'مصر الجديدة',
+    city: 'القاهرة',
+    pitchType: 'خماسي',
+    pricePerHour: 480,
+    rating: 4.6,
+    reviews: 233,
+    description:
+      'ملعب محاط بأشجار وممرات خضراء، مناسب للمباريات العائلية. يوفر تحضير وتسخين مجاني قبل بداية الوقت المحجوز.',
+    amenities: ['عشب صناعي', 'إضاءة ليلية', 'كافتيريا', 'موقف سيارات', 'تسخين مجاني'],
+    openFrom: 10,
+    openTo: 24,
+    hue: 92,
+  },
+]
+
+export const cities = [...new Set(fields.map((field) => field.city))]
+export const pitchTypes = [...new Set(fields.map((field) => field.pitchType))]
+
+export function getField(id: string | undefined): Field | undefined {
+  return fields.find((field) => field.id === id)
+}
