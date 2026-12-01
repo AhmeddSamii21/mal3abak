@@ -67,7 +67,8 @@ export function Layout({ children }: { children: ReactNode }) {
               <span className="brand__text">ملعبك</span>
             </Link>
             <p className="site-footer__about">
-              منصة بسيطة لحجز ملاعب كرة القدم في مصر: اختار الملعب والوقت، وادفع عند الوصول.
+              منصة بسيطة لحجز ملاعب كرة القدم وكورتات البادل في مصر: اختار الملعب والوقت، وادفع عند
+              الوصول.
             </p>
           </div>
 
@@ -77,6 +78,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link to="/bookings">حجوزاتي</Link>
             <Link to="/fields?type=خماسي">ملاعب خماسية</Link>
             <Link to="/fields?type=سباعي">ملاعب سباعية</Link>
+            <Link to="/fields?type=بادل">كورتات بادل</Link>
           </div>
 
           <div className="site-footer__col">

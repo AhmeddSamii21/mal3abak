@@ -14,11 +14,25 @@ import {
   pluralHours,
   todayISO,
 } from '../lib/format'
-import type { Booking } from '../types'
+import type { Booking, Field } from '../types'
 
 const MAX_DAYS_AHEAD = 30
 const MIN_HOURS = 1
 const MAX_HOURS = 4
+
+type SlotCheck = (fieldId: string, date: string, start: number, hours: number) => boolean
+
+function isStartAvailable(
+  field: Field,
+  date: string,
+  start: number,
+  hours: number,
+  isToday: boolean,
+  isSlotTaken: SlotCheck,
+): boolean {
+  const isPast = isToday && start <= new Date().getHours()
+  return start + hours <= field.openTo && !isPast && !isSlotTaken(field.id, date, start, hours)
+}
 
 export function FieldDetailsPage() {
   const { fieldId } = useParams()
@@ -96,6 +110,29 @@ export function FieldDetailsPage() {
     })
     setConfirmed(created)
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleHoursChange = (nextHours: number) => {
+    setHours(nextHours)
+    setStart((current) => {
+      if (current === null) return null
+      if (isStartAvailable(field, date, current, nextHours, isToday, isSlotTaken)) {
+        return current
+      }
+
+      const nearest = Array.from(
+        { length: Math.max(0, field.openTo - field.openFrom) },
+        (_, index) => field.openFrom + index,
+      )
+        .filter((hour) => isStartAvailable(field, date, hour, nextHours, isToday, isSlotTaken))
+        .reduce<number | null>(
+          (best, hour) =>
+            best === null || Math.abs(hour - current) < Math.abs(best - current) ? hour : best,
+          null,
+        )
+
+      return nearest
+    })
   }
 
   if (confirmed) {
@@ -262,10 +299,7 @@ export function FieldDetailsPage() {
                       type="button"
                       className={value === hours ? 'chip is-active' : 'chip'}
                       aria-pressed={value === hours}
-                      onClick={() => {
-                        setHours(value)
-                        setStart(null)
-                      }}
+                      onClick={() => handleHoursChange(value)}
                     >
                       {pluralHours(value)}
                     </button>

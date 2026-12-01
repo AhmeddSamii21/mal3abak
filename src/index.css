@@ -621,6 +621,22 @@ ol {
   border-radius: var(--radius-lg);
 }
 
+.pitch-media--padel {
+  background:
+    radial-gradient(120% 90% at 80% 0%, hsl(var(--hue) 60% 32% / 0.55), transparent 65%),
+    linear-gradient(150deg, hsl(var(--hue) 38% 17%), hsl(calc(var(--hue) + 20) 45% 9%));
+}
+
+.pitch-media__glass {
+  stroke: rgba(176, 232, 255, 0.45);
+  stroke-width: 3;
+}
+
+.pitch-media__net {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-dasharray: 5 4;
+}
+
 .field-card__body {
   display: flex;
   flex: 1;

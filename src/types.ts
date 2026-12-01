@@ -1,4 +1,4 @@
-export type PitchType = 'خماسي' | 'سباعي' | 'ثلاثي'
+export type PitchType = 'خماسي' | 'سباعي' | 'ثلاثي' | 'بادل'
 
 export interface Field {
   id: string

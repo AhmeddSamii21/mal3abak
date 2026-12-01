@@ -39,7 +39,7 @@ export function FieldsPage() {
       const matchesType = !type || field.pitchType === type
       const matchesQuery =
         !needle ||
-        `${field.name} ${field.area} ${field.city} ${field.description}`
+        `${field.name} ${field.area} ${field.city} ${field.pitchType} ${field.description} ${field.amenities.join(' ')}`
           .toLowerCase()
           .includes(needle.toLowerCase())
       return matchesCity && matchesType && matchesQuery
@@ -76,7 +76,7 @@ export function FieldsPage() {
             <input
               id="filter-q"
               type="search"
-              placeholder="مثال: التجمع، المعادي، سموحة…"
+              placeholder="مثال: التجمع، المعادي، بادل…"
               value={query}
               onChange={(event) => update('q', event.target.value)}
             />
