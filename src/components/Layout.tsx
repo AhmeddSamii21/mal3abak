@@ -1,19 +1,19 @@
 import { Link, NavLink } from 'react-router-dom'
 import type { ReactNode } from 'react'
-
-const navItems = [
-  { to: '/', label: 'الرئيسية', end: true },
-  { to: '/fields', label: 'الملاعب', end: false },
-  { to: '/bookings', label: 'حجوزاتي', end: true },
-]
+import { t } from '../lib/translations'
+import { useTheme } from '../context/ThemeContext'
+import { useLanguage } from '../context/LanguageContext'
 
 const currentYear = new Date().getFullYear()
 
 export function Layout({ children }: { children: ReactNode }) {
+  const { lang, toggleLanguage } = useLanguage()
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <div className="site">
       <a className="skip-link" href="#main">
-        تخطَّ إلى المحتوى
+        {lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
       </a>
 
       <header className="site-header">
@@ -26,27 +26,81 @@ export function Layout({ children }: { children: ReactNode }) {
               </svg>
             </span>
             <span className="brand__text">
-              ملعبك
-              <small>احجز والعب</small>
+              {t(lang, 'brand.name')}
+              <small>{t(lang, 'brand.tagline')}</small>
             </span>
           </Link>
 
           <nav className="site-nav" aria-label="التنقل الرئيسي">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) => (isActive ? 'site-nav__link is-active' : 'site-nav__link')}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) => (isActive ? 'site-nav__link is-active' : 'site-nav__link')}
+            >
+              {t(lang, 'nav.home')}
+            </NavLink>
+            <NavLink
+              to="/fields"
+              className={({ isActive }) => (isActive ? 'site-nav__link is-active' : 'site-nav__link')}
+            >
+              {t(lang, 'nav.fields')}
+            </NavLink>
+            <NavLink
+              to="/bookings"
+              end
+              className={({ isActive }) => (isActive ? 'site-nav__link is-active' : 'site-nav__link')}
+            >
+              {t(lang, 'nav.bookings')}
+            </NavLink>
           </nav>
 
-          <Link to="/fields" className="btn btn--primary btn--sm site-header__cta">
-            احجز ملعبك
-          </Link>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            <button
+              onClick={toggleTheme}
+              className="btn btn--ghost btn--sm"
+              aria-label={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              style={{
+                border: '1px solid var(--line-strong)',
+                borderRadius: '999px',
+                padding: '0.5rem 0.85rem',
+                background: 'rgba(255, 255, 255, 0.02)',
+                color: 'var(--text)',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                fontSize: '0.85rem',
+                fontWeight: '600',
+              }}
+            >
+              {theme === 'dark' ? '☀️' : '🌙'}
+            </button>
+
+            <button
+              onClick={toggleLanguage}
+              className="btn btn--ghost btn--sm"
+              aria-label="Switch Language"
+              style={{
+                border: '1px solid var(--line-strong)',
+                borderRadius: '999px',
+                padding: '0.5rem 0.85rem',
+                background: 'rgba(255, 255, 255, 0.02)',
+                color: 'var(--text)',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                fontSize: '0.85rem',
+                fontWeight: '600',
+              }}
+            >
+              {lang === 'ar' ? 'EN' : 'عربي'}
+            </button>
+
+            <Link to="/fields" className="btn btn--primary btn--sm site-header__cta">
+              {t(lang, 'cta')}
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -64,35 +118,35 @@ export function Layout({ children }: { children: ReactNode }) {
                   <path d="M16 5v22M5 16h22" />
                 </svg>
               </span>
-              <span className="brand__text">ملعبك</span>
+              <span className="brand__text">{t(lang, 'brand.name')}</span>
             </Link>
             <p className="site-footer__about">
-              منصة بسيطة لحجز ملاعب كرة القدم وكورتات البادل في مصر: اختار الملعب والوقت، وادفع عند
-              الوصول.
+              {lang === 'ar'
+                ? 'منصة بسيطة لحجز ملاعب كرة القدم وكورتات البادل في مصر: اختار الملعب والوقت، وادفع عند الوصول.'
+                : 'A simple platform to book football fields and padel courts in Egypt: choose the field and time, and pay on arrival.'}
             </p>
           </div>
 
           <div className="site-footer__col">
-            <h2 className="site-footer__title">روابط سريعة</h2>
-            <Link to="/fields">كل الملاعب</Link>
-            <Link to="/bookings">حجوزاتي</Link>
-            <Link to="/football">ملاعب خماسية</Link>
-            <Link to="/football">ملاعب سباعية</Link>
-            <Link to="/padel">كورتات بادل</Link>
+            <h2 className="site-footer__title">{lang === 'ar' ? 'روابط سريعة' : 'Quick Links'}</h2>
+            <Link to="/fields">{lang === 'ar' ? 'كل الملاعب' : 'All Fields'}</Link>
+            <Link to="/bookings">{lang === 'ar' ? 'حجوزاتي' : 'My Bookings'}</Link>
+            <Link to="/football">{lang === 'ar' ? 'ملاعب خماسية' : 'Five-a-side'}</Link>
+            <Link to="/padel">{lang === 'ar' ? 'كورتات بادل' : 'Padel Courts'}</Link>
           </div>
 
           <div className="site-footer__col">
-            <h2 className="site-footer__title">تواصل معنا</h2>
+            <h2 className="site-footer__title">{lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}</h2>
             <a href="tel:+201000000000" dir="ltr">
               0100 000 0000
             </a>
             <a href="mailto:hello@mal3abak.app">hello@mal3abak.app</a>
-            <span>القاهرة، مصر</span>
+            <span>{lang === 'ar' ? 'القاهرة، مصر' : 'Cairo, Egypt'}</span>
           </div>
         </div>
         <div className="container site-footer__bottom">
-          <p>© {currentYear} ملعبك. جميع الحقوق محفوظة.</p>
-          <p>صُنع بحب لمحبي الكرة ⚽</p>
+          <p>© {currentYear} {t(lang, 'brand.name')}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
+          <p>{lang === 'ar' ? 'صُنع بحب لمحبي الكرة ⚽' : 'Made with love for football lovers ⚽'}</p>
         </div>
       </footer>
     </div>

@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { BookingsProvider } from './context/BookingsContext'
+import { ThemeProvider } from './context/ThemeContext'
+import { LanguageProvider } from './context/LanguageContext'
 import { HomePage } from './pages/HomePage'
 import { FieldsPage } from './pages/FieldsPage'
 import { FieldDetailsPage } from './pages/FieldDetailsPage'
@@ -23,22 +25,26 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BookingsProvider>
-      <HashRouter>
-        <ScrollToTop />
-        <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/football" element={<FootballLandingPage />} />
-            <Route path="/football/:type" element={<FootballListingPage />} />
-            <Route path="/padel" element={<PadelListingPage />} />
-            <Route path="/fields" element={<FieldsPage />} />
-            <Route path="/fields/:fieldId" element={<FieldDetailsPage />} />
-            <Route path="/bookings" element={<BookingsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Layout>
-      </HashRouter>
-    </BookingsProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <BookingsProvider>
+          <HashRouter>
+            <ScrollToTop />
+            <Layout>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/football" element={<FootballLandingPage />} />
+                <Route path="/football/:type" element={<FootballListingPage />} />
+                <Route path="/padel" element={<PadelListingPage />} />
+                <Route path="/fields" element={<FieldsPage />} />
+                <Route path="/fields/:fieldId" element={<FieldDetailsPage />} />
+                <Route path="/bookings" element={<BookingsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Layout>
+          </HashRouter>
+        </BookingsProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   )
 }
