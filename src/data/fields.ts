@@ -1,6 +1,7 @@
-import type { Field } from '../types'
+import type { Field, PitchType, SportType } from '../types'
+import { supabase, isSupabaseConfigured } from '../lib/supabase'
 
-export const fields: Field[] = [
+export const localFields: Field[] = [
   {
     id: 'nasr-city-arena',
     name: 'أرينا مدينة نصر',
@@ -308,8 +309,78 @@ export const fields: Field[] = [
   },
 ]
 
-export const cities = [...new Set(fields.map((field) => field.city))]
-export const pitchTypes = [...new Set(fields.map((field) => field.pitchType))]
+export let fields: Field[] = [...localFields]
+export let cities = [...new Set(fields.map((field) => field.city))]
+export let pitchTypes = [...new Set(fields.map((field) => field.pitchType))]
+
+function mapDbRowToField(row: any, fallbackField?: Field): Field {
+  const typeMap: Record<string, { sportType: SportType; pitchType: PitchType }> = {
+    '5-a-side': { sportType: 'كرة قدم', pitchType: 'خماسي' },
+    '7-a-side': { sportType: 'كرة قدم', pitchType: 'سباعي' },
+    '3-a-side': { sportType: 'كرة قدم', pitchType: 'ثلاثي' },
+    '11-a-side': { sportType: 'كرة قدم', pitchType: 'حادي عشر' },
+    'padel': { sportType: 'بادل', pitchType: 'بادل' },
+  }
+
+  const mappedType = typeMap[row.type] || { sportType: 'كرة قدم', pitchType: 'خماسي' }
+
+  let openFrom = 10
+  let openTo = 24
+  if (row.working_hours) {
+    const parts = row.working_hours.split('-')
+    if (parts.length === 2) {
+      openFrom = parseInt(parts[0].trim(), 10) || 10
+      openTo = parseInt(parts[1].trim(), 10) || 24
+    }
+  }
+
+  return {
+    id: row.id,
+    name: row.name_ar,
+    nameEn: row.name_en,
+    area: row.location_ar || row.area,
+    areaEn: row.location_en || row.area,
+    city: row.city_ar,
+    cityEn: row.city_en,
+    sportType: mappedType.sportType,
+    pitchType: mappedType.pitchType,
+    pricePerHour: row.price_per_hour,
+    rating: Number(row.rating),
+    reviews: row.reviews_count,
+    description: row.description_ar || '',
+    descriptionEn: row.description_en || '',
+    amenities: row.amenities_ar || [],
+    amenitiesEn: row.amenities_en || [],
+    openFrom,
+    openTo,
+    hue: fallbackField?.hue || 140,
+    featured: fallbackField?.featured ?? false,
+  }
+}
+
+if (isSupabaseConfigured && supabase) {
+  (async () => {
+    try {
+      const { data, error } = await supabase.from('fields').select('*')
+      if (!error && data && data.length > 0) {
+        const fetched = data.map((row) => {
+          const fallback = localFields.find((f) => f.id === row.id)
+          return mapDbRowToField(row, fallback)
+        })
+        fields.length = 0
+        fields.push(...fetched)
+        
+        cities.length = 0
+        cities.push(...[...new Set(fields.map((field) => field.city))])
+        
+        pitchTypes.length = 0
+        pitchTypes.push(...[...new Set(fields.map((field) => field.pitchType))])
+      }
+    } catch (err) {
+      console.warn('Failed to fetch fields from Supabase, using local fallback:', err)
+    }
+  })()
+}
 
 export function getField(id: string | undefined): Field | undefined {
   return fields.find((field) => field.id === id)
