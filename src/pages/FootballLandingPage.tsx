@@ -17,7 +17,7 @@ export function FootballLandingPage() {
     { type: 'خماسي', labelAr: 'خماسي', labelEn: 'Five-a-side', icon: '⚽', path: '5' },
     { type: 'سباعي', labelAr: 'سباعي', labelEn: 'Seven-a-side', icon: '🏟️', path: '7' },
     { type: 'ثلاثي', labelAr: 'ثلاثي', labelEn: 'Three-a-side', icon: '🏃', path: '3' },
-    { type: 'حادي عشر', labelAr: 'حادي عشر', icon: '🏆', labelEn: 'Eleven-a-side', path: '11' },
+    { type: 'حادي عشر', labelAr: 'حادي عشر', labelEn: 'Eleven-a-side', icon: '🏆', path: '11' },
   ]
 
   return (

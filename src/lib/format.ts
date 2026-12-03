@@ -1,4 +1,5 @@
 import React from 'react'
+import type { Language } from './translations'
 import {
   AmenityLighting,
   AmenityArtificialTurf,
@@ -26,26 +27,46 @@ const arabicDate = new Intl.DateTimeFormat('ar-EG', {
   year: 'numeric',
 })
 
+const englishDate = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
+
 const arabicShortDate = new Intl.DateTimeFormat('ar-EG', {
   weekday: 'short',
   day: 'numeric',
   month: 'short',
 })
 
-export function formatEGP(amount: number): string {
-  return `${amount.toLocaleString('en-US')} ج.م`
+const englishShortDate = new Intl.DateTimeFormat('en-US', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+})
+
+const arabicMonthShort = new Intl.DateTimeFormat('ar-EG', { month: 'short' })
+const englishMonthShort = new Intl.DateTimeFormat('en-US', { month: 'short' })
+
+export function formatEGP(amount: number, lang: Language = 'ar'): string {
+  if (lang === 'en') return `${amount.toLocaleString('en-US')} EGP`
+  return `${amount.toLocaleString('ar-EG')} ج.م`
 }
 
-/** Turns 18 into "6:00 م" */
-export function formatTime(hour: number): string {
+export function formatTime(hour: number, lang: Language = 'ar'): string {
   const normalized = ((hour % 24) + 24) % 24
-  const suffix = normalized < 12 ? 'ص' : 'م'
   const display = normalized % 12 === 0 ? 12 : normalized % 12
+  if (lang === 'en') {
+    const suffix = normalized < 12 ? 'AM' : 'PM'
+    return `${display}:00 ${suffix}`
+  }
+  const suffix = normalized < 12 ? 'ص' : 'م'
   return `${display}:00 ${suffix}`
 }
 
-export function formatTimeRange(start: number, hours: number): string {
-  return `${formatTime(start)} — ${formatTime(start + hours)}`
+export function formatTimeRange(start: number, hours: number, lang: Language = 'ar'): string {
+  return `${formatTime(start, lang)} — ${formatTime(start + hours, lang)}`
 }
 
 export function toISODate(date: Date): string {
@@ -70,22 +91,26 @@ export function addDays(value: string, days: number): string {
   return toISODate(date)
 }
 
-export function formatDateAr(value: string): string {
-  return arabicDate.format(fromISODate(value))
+export function formatDate(value: string, lang: Language = 'ar'): string {
+  const d = fromISODate(value)
+  return (lang === 'en' ? englishDate : arabicDate).format(d)
 }
 
-export function formatShortDateAr(value: string): string {
-  return arabicShortDate.format(fromISODate(value))
+export function formatShortDate(value: string, lang: Language = 'ar'): string {
+  const d = fromISODate(value)
+  return (lang === 'en' ? englishShortDate : arabicShortDate).format(d)
 }
 
-export function pluralHours(hours: number): string {
+export function formatMonthShort(value: string, lang: Language = 'ar'): string {
+  const d = fromISODate(value)
+  return (lang === 'en' ? englishMonthShort : arabicMonthShort).format(d)
+}
+
+export function pluralHours(hours: number, lang: Language = 'ar'): string {
+  if (lang === 'en') return hours === 1 ? '1 hour' : `${hours} hours`
   if (hours === 1) return 'ساعة واحدة'
   if (hours === 2) return 'ساعتان'
   return `${hours} ساعات`
-}
-
-export function pluralRiyals(count: number): string {
-  return count === 1 ? 'تقييم واحد' : `${count} تقييم`
 }
 
 export function getDiscount(pricePerHour: number, hours: number): { original: number; amount: number; total: number } {
@@ -95,42 +120,75 @@ export function getDiscount(pricePerHour: number, hours: number): { original: nu
   return {
     original: gross,
     amount: discountAmount,
-    total: gross - discountAmount
+    total: gross - discountAmount,
   }
 }
 
-export function bookingTotal(pricePerHour: number, hours: number): number {
-  return getDiscount(pricePerHour, hours).total
+const amenityIconMap: Record<string, React.JSX.Element> = {
+  'إضاءة ليلية': React.createElement(AmenityLighting),
+  'Night Lighting': React.createElement(AmenityLighting),
+  'عشب صناعي': React.createElement(AmenityArtificialTurf),
+  'Artificial Turf': React.createElement(AmenityArtificialTurf),
+  'غرف تغيير': React.createElement(AmenityChangingRooms),
+  'Changing Rooms': React.createElement(AmenityChangingRooms),
+  'دشات مياه': React.createElement(AmenityShowers),
+  'Showers': React.createElement(AmenityShowers),
+  'كافتيريا': React.createElement(AmenityCafeteria),
+  'Cafeteria': React.createElement(AmenityCafeteria),
+  'موقف سيارات': React.createElement(AmenityParking),
+  'Parking': React.createElement(AmenityParking),
+  'واي فاي': React.createElement(AmenityWifi),
+  'Wi-Fi': React.createElement(AmenityWifi),
+  'كرات': React.createElement(AmenityBalls),
+  'Balls': React.createElement(AmenityBalls),
+  'كرات بادل': React.createElement(AmenityBalls),
+  'Padel Balls': React.createElement(AmenityBalls),
+  'تأجير مضارب': React.createElement(AmenityRackets),
+  'Racket Rental': React.createElement(AmenityRackets),
+  'حوائط زجاجية': React.createElement(AmenityGlassWalls),
+  'Glass Walls': React.createElement(AmenityGlassWalls),
+  'مدرجات': React.createElement(AmenityStands),
+  'Stands': React.createElement(AmenityStands),
+  'أرضية مطاطية': React.createElement(AmenityTurf),
+  'Rubber Flooring': React.createElement(AmenityTurf),
+  'أرضية سريعة': React.createElement(AmenityTurf),
+  'Fast Surface': React.createElement(AmenityTurf),
+  'حكم': React.createElement(AmenityReferee),
+  'Referee': React.createElement(AmenityReferee),
+  'مرمى تدريب': React.createElement(AmenityTrainingGoals),
+  'Training Goal': React.createElement(AmenityTrainingGoals),
+  'باقات للمدارس': React.createElement(AmenitySchoolPackages),
+  'School Packages': React.createElement(AmenitySchoolPackages),
+  'أسعار شهرية': React.createElement(AmenitySchoolPackages),
+  'Monthly Rates': React.createElement(AmenitySchoolPackages),
+  'تسخين مجاني': React.createElement(AmenityFreeHeating),
+  'Free Warm-up': React.createElement(AmenityFreeHeating),
+  'منطقة انتظار': React.createElement(AmenityWaitingArea),
+  'Waiting Area': React.createElement(AmenityWaitingArea),
+  'عشب طبيعي': React.createElement(AmenityTurf),
+  'Natural Grass': React.createElement(AmenityTurf),
+  'نظام صوتي': React.createElement(AmenityLighting),
+  'Sound System': React.createElement(AmenityLighting),
 }
 
-/**
- * Returns SVG icon for the given amenity
- * @param amenity The amenity name
- * @returns SVG component
- */
 export function getAmenityIcon(amenity: string): React.JSX.Element {
-  const iconMap: { [key: string]: React.JSX.Element } = {
-    'إضاءة ليلية': React.createElement(AmenityLighting),
-    'عشب صناعي': React.createElement(AmenityArtificialTurf),
-    'غرف تغيير': React.createElement(AmenityChangingRooms),
-    'دشات مياه': React.createElement(AmenityShowers),
-    'كافتيريا': React.createElement(AmenityCafeteria),
-    'موقف سيارات': React.createElement(AmenityParking),
-    'واي فاي': React.createElement(AmenityWifi),
-    'كرات': React.createElement(AmenityBalls),
-    'كرات بادل': React.createElement(AmenityBalls),
-    'تأجير مضارب': React.createElement(AmenityRackets),
-    'حوائط زجاجية': React.createElement(AmenityGlassWalls),
-    'مدرجات': React.createElement(AmenityStands),
-    'أرضية مطاطية': React.createElement(AmenityTurf),
-    'أرضية سريعة': React.createElement(AmenityTurf),
-    'حكم': React.createElement(AmenityReferee),
-    'مرمى تدريب': React.createElement(AmenityTrainingGoals),
-    'باقات للمدارس': React.createElement(AmenitySchoolPackages),
-    'أسعار شهرية': React.createElement(AmenitySchoolPackages),
-    'تسخين مجاني': React.createElement(AmenityFreeHeating),
-    'منطقة انتظار': React.createElement(AmenityWaitingArea),
-  }
+  return amenityIconMap[amenity] || React.createElement(AmenityLighting)
+}
 
-  return iconMap[amenity] || React.createElement(AmenityLighting)
+export const pitchTypeLabels: Record<string, { ar: string; en: string }> = {
+  'خماسي': { ar: 'خماسي', en: 'Five-a-side' },
+  'سباعي': { ar: 'سباعي', en: 'Seven-a-side' },
+  'ثلاثي': { ar: 'ثلاثي', en: 'Three-a-side' },
+  'حادي عشر': { ar: 'حادي عشر', en: 'Eleven-a-side' },
+  'بادل': { ar: 'بادل', en: 'Padel' },
+}
+
+export function getPitchTypeLabel(type: string, lang: Language): string {
+  return pitchTypeLabels[type]?.[lang] ?? type
+}
+
+export function getSportTypeLabel(type: string, lang: Language): string {
+  if (type === 'كرة قدم') return lang === 'en' ? 'Football' : 'كرة قدم'
+  if (type === 'بادل') return lang === 'en' ? 'Padel' : 'بادل'
+  return type
 }

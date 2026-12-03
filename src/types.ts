@@ -4,15 +4,20 @@ export type SportType = 'كرة قدم' | 'بادل'
 export interface Field {
   id: string
   name: string
+  nameEn: string
   area: string
+  areaEn: string
   city: string
+  cityEn: string
   sportType: SportType
   pitchType: PitchType
   pricePerHour: number
   rating: number
   reviews: number
   description: string
+  descriptionEn: string
   amenities: string[]
+  amenitiesEn: string[]
   openFrom: number
   openTo: number
   hue: number

@@ -18,7 +18,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link to="/" className="brand" aria-label="ملعبك — الصفحة الرئيسية">
+          <Link to="/" className="brand" aria-label={lang === 'ar' ? 'ملعبك — الصفحة الرئيسية' : 'Mal3abak — Home'}>
             <span className="brand__mark" aria-hidden="true">
               <svg viewBox="0 0 32 32">
                 <circle cx="16" cy="16" r="11" />
@@ -31,7 +31,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          <nav className="site-nav" aria-label="التنقل الرئيسي">
+          <nav className="site-nav" aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
             <NavLink
               to="/"
               end
@@ -58,7 +58,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               onClick={toggleTheme}
               className="btn btn--ghost btn--sm"
-              aria-label={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              aria-label={theme === 'dark' ? (lang === 'ar' ? 'الوضع الفاتح' : 'Light mode') : (lang === 'ar' ? 'الوضع الداكن' : 'Dark mode')}
               style={{
                 border: '1px solid var(--line-strong)',
                 borderRadius: '999px',
@@ -73,13 +73,13 @@ export function Layout({ children }: { children: ReactNode }) {
                 fontWeight: '600',
               }}
             >
-              {theme === 'dark' ? '☀️' : '🌙'}
+              {theme === 'dark' ? (lang === 'ar' ? '☀️ وضع فاتح' : '☀️ Light') : (lang === 'ar' ? '🌙 وضع داكن' : '🌙 Dark')}
             </button>
 
             <button
               onClick={toggleLanguage}
               className="btn btn--ghost btn--sm"
-              aria-label="Switch Language"
+              aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
               style={{
                 border: '1px solid var(--line-strong)',
                 borderRadius: '999px',

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fields, getField } from '../data/fields'
@@ -9,7 +9,8 @@ import {
   addDays,
   getDiscount,
   getAmenityIcon,
-  formatDateAr,
+  getPitchTypeLabel,
+  formatDate,
   formatEGP,
   formatTime,
   formatTimeRange,
@@ -69,11 +70,11 @@ export function FieldDetailsPage() {
     return (
       <div className="section">
         <div className="container empty">
-          <p className="empty__icon" aria-hidden="true">🥅</p>
-          <h1>{lang === 'ar' ? 'الملعب ده مش موجود' : 'Field not found'}</h1>
-          <p>{lang === 'ar' ? 'يمكن الرابط قديم أو الملعب اتشال من الدليل.' : 'The link might be outdated or the field was removed.'}</p>
+          <p className="empty__icon" aria-hidden="true">ðŸ¥…</p>
+          <h1>{lang === 'ar' ? 'Ø§Ù„Ù…Ù„Ø¹Ø¨ Ø¯Ù‡ Ù…Ø´ Ù…ÙˆØ¬ÙˆØ¯' : 'Field not found'}</h1>
+          <p>{lang === 'ar' ? 'ÙŠÙ…ÙƒÙ† Ø§Ù„Ø±Ø§Ø¨Ø· Ù‚Ø¯ÙŠÙ… Ø£Ùˆ Ø§Ù„Ù…Ù„Ø¹Ø¨ Ø§ØªØ´Ø§Ù„ Ù…Ù† Ø§Ù„Ø¯Ù„ÙŠÙ„.' : 'The link might be outdated or the field was removed.'}</p>
           <Link to="/fields" className="btn btn--primary">
-            {lang === 'ar' ? 'رجوع لكل الملاعب' : 'Back to all fields'}
+            {lang === 'ar' ? 'Ø±Ø¬ÙˆØ¹ Ù„ÙƒÙ„ Ø§Ù„Ù…Ù„Ø§Ø¹Ø¨' : 'Back to all fields'}
           </Link>
         </div>
       </div>
@@ -89,14 +90,14 @@ export function FieldDetailsPage() {
     const nextErrors: typeof errors = {}
 
     if (playerName.trim().length < 3) {
-      nextErrors.name = lang === 'ar' ? 'اكتب اسمك بالكامل (٣ حروف على الأقل)' : 'Enter your full name (at least 3 letters)'
+      nextErrors.name = lang === 'ar' ? 'Ø§ÙƒØªØ¨ Ø§Ø³Ù…Ùƒ Ø¨Ø§Ù„ÙƒØ§Ù…Ù„ (Ù£ Ø­Ø±ÙˆÙ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„)' : 'Enter your full name (at least 3 letters)'
     }
     const phoneValue = phone.replace(/[\s-]/g, '')
     if (!/^01[0125]\d{8}$/.test(phoneValue)) {
-      nextErrors.phone = lang === 'ar' ? 'اكتب رقم موبايل مصري صحيح مثل 01012345678' : 'Enter a valid Egyptian mobile number like 01012345678'
+      nextErrors.phone = lang === 'ar' ? 'Ø§ÙƒØªØ¨ Ø±Ù‚Ù… Ù…ÙˆØ¨Ø§ÙŠÙ„ Ù…ØµØ±ÙŠ ØµØ­ÙŠØ­ Ù…Ø«Ù„ 01012345678' : 'Enter a valid Egyptian mobile number like 01012345678'
     }
     if (start === null) {
-      nextErrors.slot = lang === 'ar' ? 'اختار معاد البداية الأول' : 'Select a start time first'
+      nextErrors.slot = lang === 'ar' ? 'Ø§Ø®ØªØ§Ø± Ù…Ø¹Ø§Ø¯ Ø§Ù„Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„Ø£ÙˆÙ„' : 'Select a start time first'
     }
 
     setErrors(nextErrors)
@@ -105,7 +106,7 @@ export function FieldDetailsPage() {
     const created = addBooking({
       fieldId: field.id,
       fieldName: field.name,
-      area: `${field.area} · ${field.city}`,
+      area: `${field.area} Â· ${field.city}`,
       date,
       start,
       hours,
@@ -145,44 +146,44 @@ export function FieldDetailsPage() {
       <div className="section">
         <div className="container container--narrow">
           <div className="confirm-card">
-            <span className="confirm-card__icon" aria-hidden="true">✅</span>
-            <h1>{lang === 'ar' ? 'تم تأكيد الحجز' : 'Booking Confirmed'}</h1>
+            <span className="confirm-card__icon" aria-hidden="true">âœ…</span>
+            <h1>{lang === 'ar' ? 'ØªÙ… ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø­Ø¬Ø²' : 'Booking Confirmed'}</h1>
             <p className="confirm-card__lead">
               {lang === 'ar'
-                ? `جزاك الله خير يا ${confirmed.playerName.split(' ')[0]} — كلّمنا في الملعب لو احتجت تأجيل الموعد.`
-                : `Thank you ${confirmed.playerName.split(' ')[0]} — call us at the field if you need to reschedule.`}
+                ? `Ø¬Ø²Ø§Ùƒ Ø§Ù„Ù„Ù‡ Ø®ÙŠØ± ÙŠØ§ ${confirmed.playerName.split(' ')[0]} â€” ÙƒÙ„Ù‘Ù…Ù†Ø§ ÙÙŠ Ø§Ù„Ù…Ù„Ø¹Ø¨ Ù„Ùˆ Ø§Ø­ØªØ¬Øª ØªØ£Ø¬ÙŠÙ„ Ø§Ù„Ù…ÙˆØ¹Ø¯.`
+                : `Thank you ${confirmed.playerName.split(' ')[0]} â€” call us at the field if you need to reschedule.`}
             </p>
 
             <dl className="summary-list">
               <div>
-                <dt>{lang === 'ar' ? 'الملعب' : 'Field'}</dt>
+                <dt>{lang === 'ar' ? 'Ø§Ù„Ù…Ù„Ø¹Ø¨' : 'Field'}</dt>
                 <dd>{confirmed.fieldName}</dd>
               </div>
               <div>
-                <dt>{lang === 'ar' ? 'المنطقة' : 'Area'}</dt>
+                <dt>{lang === 'ar' ? 'Ø§Ù„Ù…Ù†Ø·Ù‚Ø©' : 'Area'}</dt>
                 <dd>{confirmed.area}</dd>
               </div>
               <div>
-                <dt>{lang === 'ar' ? 'التاريخ' : 'Date'}</dt>
-                <dd>{formatDateAr(confirmed.date)}</dd>
+                <dt>{lang === 'ar' ? 'Ø§Ù„ØªØ§Ø±ÙŠØ®' : 'Date'}</dt>
+                <dd>{formatDate(confirmed.date, lang)}</dd>
               </div>
               <div>
-                <dt>{lang === 'ar' ? 'الوقت' : 'Time'}</dt>
-                <dd dir="rtl">{formatTimeRange(confirmed.start, confirmed.hours)}</dd>
+                <dt>{lang === 'ar' ? 'Ø§Ù„ÙˆÙ‚Øª' : 'Time'}</dt>
+                <dd dir="rtl">{formatTimeRange(confirmed.start, confirmed.hours, lang)}</dd>
               </div>
               <div>
-                <dt>{lang === 'ar' ? 'المدة' : 'Duration'}</dt>
-                <dd>{pluralHours(confirmed.hours)}</dd>
+                <dt>{lang === 'ar' ? 'Ø§Ù„Ù…Ø¯Ø©' : 'Duration'}</dt>
+                <dd>{pluralHours(confirmed.hours, lang)}</dd>
               </div>
               <div className="summary-list__total">
-                <dt>{lang === 'ar' ? 'الإجمالي' : 'Total'}</dt>
-                <dd>{formatEGP(confirmed.total)}</dd>
+                <dt>{lang === 'ar' ? 'Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ' : 'Total'}</dt>
+                <dd>{formatEGP(confirmed.total, lang)}</dd>
               </div>
             </dl>
 
             <div className="confirm-card__actions">
               <Link to="/bookings" className="btn btn--primary">
-                {lang === 'ar' ? 'شوف حجوزاتي' : 'View My Bookings'}
+                {lang === 'ar' ? 'Ø´ÙˆÙ Ø­Ø¬ÙˆØ²Ø§ØªÙŠ' : 'View My Bookings'}
               </Link>
               <button
                 type="button"
@@ -195,7 +196,7 @@ export function FieldDetailsPage() {
                   setErrors({})
                 }}
               >
-                {lang === 'ar' ? 'احجز تاني' : 'Book Again'}
+                {lang === 'ar' ? 'Ø§Ø­Ø¬Ø² ØªØ§Ù†ÙŠ' : 'Book Again'}
               </button>
             </div>
           </div>
@@ -207,12 +208,12 @@ export function FieldDetailsPage() {
   return (
     <div className="section">
       <div className="container">
-        <nav className="breadcrumb" aria-label="مسار التنقل">
+        <nav className="breadcrumb" aria-label={lang === 'ar' ? 'مسار التنقل' : 'Navigation Breadcrumb'}>
           <Link to="/">{lang === 'ar' ? 'الرئيسية' : 'Home'}</Link>
           <span aria-hidden="true">/</span>
           <Link to="/fields">{lang === 'ar' ? 'الملاعب' : 'Fields'}</Link>
           <span aria-hidden="true">/</span>
-          <span className="breadcrumb__current">{field.name}</span>
+          <span className="breadcrumb__current">{lang === 'ar' ? field.name : field.nameEn}</span>
         </nav>
 
         <div className="details">
@@ -220,53 +221,53 @@ export function FieldDetailsPage() {
             <div className="details__hero">
               <PitchMedia field={field} variant="hero" />
               <div className="details__hero-body">
-                <span className="pill">{field.pitchType}</span>
-                <h1>{field.name}</h1>
+                <span className="pill">{lang === 'ar' ? field.pitchType : getPitchTypeLabel(field.pitchType, lang)}</span>
+                <h1>{lang === 'ar' ? field.name : field.nameEn}</h1>
                 <p className="details__meta">
-                  {field.area} · {field.city}
+                  {lang === 'ar' ? `${field.area} · ${field.city}` : `${field.areaEn} · ${field.cityEn}`}
                   <span className="rating">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 3.6l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z" />
                     </svg>
                     {field.rating.toFixed(1)}
                   </span>
-                  <span className="details__reviews">{field.reviews} {lang === 'ar' ? 'تقييم' : 'reviews'}</span>
+                  <span className="details__reviews">{field.reviews} {lang === 'ar' ? 'ØªÙ‚ÙŠÙŠÙ…' : 'reviews'}</span>
                 </p>
               </div>
             </div>
 
             <section className="card">
-              <h2>{lang === 'ar' ? 'عن الملعب' : 'About the Field'}</h2>
-              <p className="muted">{field.description}</p>
+              <h2>{lang === 'ar' ? 'Ø¹Ù† Ø§Ù„Ù…Ù„Ø¹Ø¨' : 'About the Field'}</h2>
+              <p className="muted">{lang === 'ar' ? field.description : field.descriptionEn}</p>
             </section>
 
             <section className="card">
-              <h2>{lang === 'ar' ? 'الأسعار والمواعيد' : 'Pricing & Schedule'}</h2>
+              <h2>{lang === 'ar' ? 'Ø§Ù„Ø£Ø³Ø¹Ø§Ø± ÙˆØ§Ù„Ù…ÙˆØ§Ø¹ÙŠØ¯' : 'Pricing & Schedule'}</h2>
               <dl className="facts">
                 <div>
-                  <dt>{lang === 'ar' ? 'ساعات العمل' : 'Working Hours'}</dt>
+                  <dt>{lang === 'ar' ? 'Ø³Ø§Ø¹Ø§Øª Ø§Ù„Ø¹Ù…Ù„' : 'Working Hours'}</dt>
                   <dd>
-                    {formatTime(field.openFrom)} — {formatTime(field.openTo)}
+                    {formatTime(field.openFrom, lang)} â€” {formatTime(field.openTo, lang)}
                   </dd>
                 </div>
                 <div>
-                  <dt>{lang === 'ar' ? 'السعر الأساسي' : 'Base Price'}</dt>
-                  <dd>{formatEGP(field.pricePerHour)} / {lang === 'ar' ? 'ساعة' : 'hr'}</dd>
+                  <dt>{lang === 'ar' ? 'Ø§Ù„Ø³Ø¹Ø± Ø§Ù„Ø£Ø³Ø§Ø³ÙŠ' : 'Base Price'}</dt>
+                  <dd>{formatEGP(field.pricePerHour, lang)} / {lang === 'ar' ? 'Ø³Ø§Ø¹Ø©' : 'hr'}</dd>
                 </div>
                 <div>
-                  <dt>{lang === 'ar' ? 'نوع الملعب' : 'Type'}</dt>
-                  <dd>{field.pitchType}</dd>
+                  <dt>{lang === 'ar' ? 'Ù†ÙˆØ¹ Ø§Ù„Ù…Ù„Ø¹Ø¨' : 'Type'}</dt>
+                  <dd>{lang === 'ar' ? field.pitchType : getPitchTypeLabel(field.pitchType, lang)}</dd>
                 </div>
               </dl>
             </section>
 
             <section className="card">
-              <h2>{lang === 'ar' ? 'المرافق' : 'Amenities'}</h2>
+              <h2>{lang === 'ar' ? 'Ø§Ù„Ù…Ø±Ø§ÙÙ‚' : 'Amenities'}</h2>
               <ul className="amenities">
-                {field.amenities.map((amenity) => (
+                {field.amenities.map((amenity, index) => (
                   <li key={amenity}>
                     {getAmenityIcon(amenity)}
-                    {amenity}
+                    <span>{lang === 'ar' ? amenity : field.amenitiesEn[index]}</span>
                   </li>
                 ))}
               </ul>
@@ -276,14 +277,14 @@ export function FieldDetailsPage() {
           <aside className="details__aside">
             <form className="booking-card" onSubmit={handleSubmit} noValidate>
               <div className="booking-card__head">
-                <h2>{lang === 'ar' ? 'احجز موعدك' : 'Book Your Slot'}</h2>
+                <h2>{lang === 'ar' ? 'Ø§Ø­Ø¬Ø² Ù…ÙˆØ¹Ø¯Ùƒ' : 'Book Your Slot'}</h2>
                 <p>
-                  <strong>{formatEGP(field.pricePerHour)}</strong> / {lang === 'ar' ? 'ساعة' : 'hr'}
+                  <strong>{formatEGP(field.pricePerHour, lang)}</strong> / {lang === 'ar' ? 'Ø³Ø§Ø¹Ø©' : 'hr'}
                 </p>
               </div>
 
               <div className="field">
-                <label htmlFor="booking-date">{lang === 'ar' ? 'اليوم' : 'Date'}</label>
+                <label htmlFor="booking-date">{lang === 'ar' ? 'Ø§Ù„ÙŠÙˆÙ…' : 'Date'}</label>
                 <input
                   id="booking-date"
                   type="date"
@@ -295,12 +296,12 @@ export function FieldDetailsPage() {
                     setStart(null)
                   }}
                 />
-                <p className="hint">{formatDateAr(date)}</p>
+                <p className="hint">{formatDate(date, lang)}</p>
               </div>
 
               <div className="field">
-                <span className="field__label">{lang === 'ar' ? 'عدد الساعات' : 'Duration'}</span>
-                <div className="chip-row" role="group" aria-label="عدد الساعات">
+                <span className="field__label">{lang === 'ar' ? 'Ø¹Ø¯Ø¯ Ø§Ù„Ø³Ø§Ø¹Ø§Øª' : 'Duration'}</span>
+                <div className="chip-row" role="group" aria-label="Ø¹Ø¯Ø¯ Ø§Ù„Ø³Ø§Ø¹Ø§Øª">
                   {Array.from({ length: maxHours }, (_, index) => index + MIN_HOURS).map((value) => (
                     <button
                       key={value}
@@ -309,20 +310,20 @@ export function FieldDetailsPage() {
                       aria-pressed={value === hours}
                       onClick={() => handleHoursChange(value)}
                     >
-                      {pluralHours(value)}
+                      {pluralHours(value, lang)}
                     </button>
                   ))}
                 </div>
                 <p className="hint">
                   {lang === 'ar'
-                    ? 'خصم ١٠٪ لساعتين و١٥٪ لثلاث ساعات أو أكثر.'
+                    ? 'Ø®ØµÙ… Ù¡Ù Ùª Ù„Ø³Ø§Ø¹ØªÙŠÙ† ÙˆÙ¡Ù¥Ùª Ù„Ø«Ù„Ø§Ø« Ø³Ø§Ø¹Ø§Øª Ø£Ùˆ Ø£ÙƒØ«Ø±.'
                     : '10% discount for 2 hours, 15% for 3+ hours.'}
                 </p>
               </div>
 
               <div className="field">
-                <span className="field__label">{lang === 'ar' ? 'معاد البداية' : 'Start Time'}</span>
-                <div className="slot-grid" role="group" aria-label="المواعيد المتاحة">
+                <span className="field__label">{lang === 'ar' ? 'Ù…Ø¹Ø§Ø¯ Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©' : 'Start Time'}</span>
+                <div className="slot-grid" role="group" aria-label="Ø§Ù„Ù…ÙˆØ§Ø¹ÙŠØ¯ Ø§Ù„Ù…ØªØ§Ø­Ø©">
                   {slots.map((slot) => (
                     <button
                       key={slot.hour}
@@ -338,28 +339,28 @@ export function FieldDetailsPage() {
                       aria-pressed={slot.hour === start}
                       title={
                         slot.reason === 'taken'
-                          ? (lang === 'ar' ? 'الموعد محجوز' : 'Slot taken')
+                          ? (lang === 'ar' ? 'Ø§Ù„Ù…ÙˆØ¹Ø¯ Ù…Ø­Ø¬ÙˆØ²' : 'Slot taken')
                           : slot.reason === 'past'
-                            ? (lang === 'ar' ? 'الموعد فات' : 'Past slot')
+                            ? (lang === 'ar' ? 'Ø§Ù„Ù…ÙˆØ¹Ø¯ ÙØ§Øª' : 'Past slot')
                             : undefined
                       }
                       onClick={() => setStart(slot.hour)}
                     >
-                      {formatTime(slot.hour)}
+                      {formatTime(slot.hour, lang)}
                     </button>
                   ))}
                 </div>
-                {slots.length === 0 && <p className="hint">{lang === 'ar' ? 'لا توجد مواعيد لهذا اليوم.' : 'No slots available for this day.'}</p>}
+                {slots.length === 0 && <p className="hint">{lang === 'ar' ? 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…ÙˆØ§Ø¹ÙŠØ¯ Ù„Ù‡Ø°Ø§ Ø§Ù„ÙŠÙˆÙ….' : 'No slots available for this day.'}</p>}
                 {errors.slot && <p className="error">{errors.slot}</p>}
               </div>
 
               <div className="field">
-                <label htmlFor="booking-name">{lang === 'ar' ? 'اسمك' : 'Your Name'}</label>
+                <label htmlFor="booking-name">{lang === 'ar' ? 'Ø§Ø³Ù…Ùƒ' : 'Your Name'}</label>
                 <input
                   id="booking-name"
                   type="text"
                   autoComplete="name"
-                  placeholder={lang === 'ar' ? 'مثال: أحمد سامي' : 'e.g. Ahmed Sami'}
+                  placeholder={lang === 'ar' ? 'Ù…Ø«Ø§Ù„: Ø£Ø­Ù…Ø¯ Ø³Ø§Ù…ÙŠ' : 'e.g. Ahmed Sami'}
                   value={playerName}
                   onChange={(event) => setPlayerName(event.target.value)}
                 />
@@ -367,7 +368,7 @@ export function FieldDetailsPage() {
               </div>
 
               <div className="field">
-                <label htmlFor="booking-phone">{lang === 'ar' ? 'رقم الموبايل' : 'Phone Number'}</label>
+                <label htmlFor="booking-phone">{lang === 'ar' ? 'Ø±Ù‚Ù… Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„' : 'Phone Number'}</label>
                 <input
                   id="booking-phone"
                   type="tel"
@@ -385,26 +386,26 @@ export function FieldDetailsPage() {
                 {discount.amount > 0 && (
                   <>
                     <div className="booking-card__summary-row">
-                      <span>{lang === 'ar' ? 'السعر الأصلي' : 'Original Price'}</span>
-                      <span>{formatEGP(discount.original)}</span>
+                      <span>{lang === 'ar' ? 'Ø§Ù„Ø³Ø¹Ø± Ø§Ù„Ø£ØµÙ„ÙŠ' : 'Original Price'}</span>
+                      <span>{formatEGP(discount.original, lang)}</span>
                     </div>
                     <div className="booking-card__summary-row is-discount">
-                      <span>{lang === 'ar' ? 'الخصم' : 'Discount'}</span>
-                      <span>-{formatEGP(discount.amount)}</span>
+                      <span>{lang === 'ar' ? 'Ø§Ù„Ø®ØµÙ…' : 'Discount'}</span>
+                      <span>-{formatEGP(discount.amount, lang)}</span>
                     </div>
                   </>
                 )}
                 <div className="booking-card__total">
-                  <span>{lang === 'ar' ? 'الإجمالي' : 'Total'}</span>
-                  <strong>{formatEGP(discount.total)}</strong>
+                  <span>{lang === 'ar' ? 'Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ' : 'Total'}</span>
+                  <strong>{formatEGP(discount.total, lang)}</strong>
                 </div>
               </div>
 
               <button type="submit" className="btn btn--primary btn--block">
-                {lang === 'ar' ? 'تأكيد الحجز' : 'Confirm Booking'}
+                {lang === 'ar' ? 'ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø­Ø¬Ø²' : 'Confirm Booking'}
               </button>
               <p className="hint hint--center">
-                {lang === 'ar' ? 'الدفع كاش في الملعب — مفيش رسوم مسبقة.' : 'Pay cash at the field — no advance fees.'}
+                {lang === 'ar' ? 'Ø§Ù„Ø¯ÙØ¹ ÙƒØ§Ø´ ÙÙŠ Ø§Ù„Ù…Ù„Ø¹Ø¨ â€” Ù…ÙÙŠØ´ Ø±Ø³ÙˆÙ… Ù…Ø³Ø¨Ù‚Ø©.' : 'Pay cash at the field â€” no advance fees.'}
               </p>
             </form>
           </aside>
@@ -413,7 +414,7 @@ export function FieldDetailsPage() {
         {similar.length > 0 && (
           <section className="section section--tight">
             <div className="section__head">
-              <h2>{lang === 'ar' ? 'ملاعب مشابهة' : 'Similar Fields'}</h2>
+              <h2>{lang === 'ar' ? 'Ù…Ù„Ø§Ø¹Ø¨ Ù…Ø´Ø§Ø¨Ù‡Ø©' : 'Similar Fields'}</h2>
             </div>
             <div className="fields-grid fields-grid--three">
               {similar.map((item) => (
@@ -426,3 +427,5 @@ export function FieldDetailsPage() {
     </div>
   )
 }
+
+
