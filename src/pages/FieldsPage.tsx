@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { cities, fields, pitchTypes } from '../data/fields'
 import { FieldCard } from '../components/FieldCard'
 import { useLanguage } from '../context/LanguageContext'
+import { getCityLabel, getPitchTypeLabel } from '../lib/format'
 
 type SortKey = 'recommended' | 'price-asc' | 'price-desc' | 'rating'
 
@@ -90,7 +91,7 @@ export function FieldsPage() {
               <option value="">{lang === 'ar' ? 'كل المدن' : 'All Cities'}</option>
               {cities.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {getCityLabel(item, lang)}
                 </option>
               ))}
             </select>
@@ -102,7 +103,7 @@ export function FieldsPage() {
               <option value="">{lang === 'ar' ? 'كل الأنواع' : 'All Types'}</option>
               {pitchTypes.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {getPitchTypeLabel(item, lang)}
                 </option>
               ))}
             </select>

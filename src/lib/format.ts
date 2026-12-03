@@ -176,15 +176,28 @@ export function getAmenityIcon(amenity: string): React.JSX.Element {
 }
 
 export const pitchTypeLabels: Record<string, { ar: string; en: string }> = {
-  'خماسي': { ar: 'خماسي', en: 'Five-a-side' },
-  'سباعي': { ar: 'سباعي', en: 'Seven-a-side' },
-  'ثلاثي': { ar: 'ثلاثي', en: 'Three-a-side' },
-  'حادي عشر': { ar: 'حادي عشر', en: 'Eleven-a-side' },
+  'خماسي': { ar: 'خماسي', en: '5-a-side' },
+  'سباعي': { ar: 'سباعي', en: '7-a-side' },
+  'ثلاثي': { ar: 'ثلاثي', en: '3-a-side' },
+  'حادي عشر': { ar: 'حادي عشر', en: '11-a-side' },
   'بادل': { ar: 'بادل', en: 'Padel' },
 }
 
 export function getPitchTypeLabel(type: string, lang: Language): string {
   return pitchTypeLabels[type]?.[lang] ?? type
+}
+
+export const cityLabels: Record<string, { ar: string; en: string }> = {
+  'القاهرة': { ar: 'القاهرة', en: 'Cairo' },
+  'القاهرة الجديدة': { ar: 'القاهرة الجديدة', en: 'New Cairo' },
+  'الجيزة': { ar: 'الجيزة', en: 'Giza' },
+  'الإسكندرية': { ar: 'الإسكندرية', en: 'Alexandria' },
+  '٦ أكتوبر': { ar: '٦ أكتوبر', en: '6th of October' },
+  'المنصورة': { ar: 'المنصورة', en: 'Mansoura' },
+}
+
+export function getCityLabel(city: string, lang: Language): string {
+  return cityLabels[city]?.[lang] ?? city
 }
 
 export function getSportTypeLabel(type: string, lang: Language): string {

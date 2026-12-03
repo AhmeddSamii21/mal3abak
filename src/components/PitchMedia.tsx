@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Field } from '../types'
+import { getPitchTypeLabel } from '../lib/format'
+import { useLanguage } from '../context/LanguageContext'
 
 interface PitchMediaProps {
   field: Field
@@ -7,6 +9,7 @@ interface PitchMediaProps {
 }
 
 export function PitchMedia({ field, variant = 'card' }: PitchMediaProps) {
+  const { lang } = useLanguage()
   const style = { '--hue': field.hue } as CSSProperties
   const isPadel = field.pitchType === 'بادل'
 
@@ -38,7 +41,7 @@ export function PitchMedia({ field, variant = 'card' }: PitchMediaProps) {
           <rect x="370" y="95" width="16" height="50" />
         </svg>
       )}
-      <span className="pitch-media__badge">{field.pitchType}</span>
+      <span className="pitch-media__badge">{getPitchTypeLabel(field.pitchType, lang)}</span>
     </div>
   )
 }

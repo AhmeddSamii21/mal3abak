@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { BookingsProvider } from './context/BookingsContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { LanguageProvider } from './context/LanguageContext'
+import { useLanguage } from './context/LanguageContext'
 import { HomePage } from './pages/HomePage'
 import { FieldsPage } from './pages/FieldsPage'
 import { FieldDetailsPage } from './pages/FieldDetailsPage'
@@ -23,6 +24,20 @@ function ScrollToTop() {
   return null
 }
 
+function DocumentTitle() {
+  const { lang } = useLanguage()
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    document.title =
+      lang === 'ar'
+        ? 'ملعبك | احجز ملعبك في ثوانٍ'
+        : 'Mal3abak | Book your field in seconds'
+  }, [lang, pathname])
+
+  return null
+}
+
 export default function App() {
   return (
     <ThemeProvider>
@@ -30,6 +45,7 @@ export default function App() {
         <BookingsProvider>
           <HashRouter>
             <ScrollToTop />
+            <DocumentTitle />
             <Layout>
               <Routes>
                 <Route path="/" element={<HomePage />} />
